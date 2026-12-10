@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A little something for Pragya</title>
+<style>
+:root{
+ --bg:#2b0f1d; --bg2:#4a1630; --ink:#fff1e6; --gold:#f2c27b; --rose:#ff6f91; --muted:#e8b9c6;
+ box-sizing:border-box;
+ padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root{--bg:#240b17;--bg2:#431329}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+ background:radial-gradient(circle at 50% 20%,var(--bg2),var(--bg) 70%);
+ color:var(--ink); font-family:Georgia,"Times New Roman",serif;
+ display:flex; align-items:center; justify-content:center; text-align:center;
+ overflow:hidden; position:relative;
+}
+.stage{position:relative; z-index:2; padding:24px; max-width:560px; width:100%}
+h1{font-size:clamp(2rem,8vw,3.2rem); font-weight:400; margin:0 0 .4em; color:var(--gold); letter-spacing:.01em}
+p.sub{margin:0 0 2rem; color:var(--muted); font-size:1.1rem; font-style:italic}
+button{
+ font:inherit; font-size:1.2rem; color:#3a0f22; background:linear-gradient(135deg,var(--gold),#ffd9a0);
+ border:0; border-radius:999px; padding:.9em 2em; cursor:pointer;
+ box-shadow:0 0 0 0 rgba(242,194,123,.6); animation:pulse 2s infinite;
+}
+button:focus-visible{outline:3px solid #fff; outline-offset:4px}
+@keyframes pulse{70%{box-shadow:0 0 0 18px rgba(242,194,123,0)}100%{box-shadow:0 0 0 0 rgba(242,194,123,0)}}
+#intro.gone{display:none}
+#msg,#thanks{display:none}
+#msg.show,#thanks.show{display:block; animation:rise 1.6s ease both}
+.sticker{display:inline-block; background:#fff7f0; border:4px solid #fff; border-radius:28px; padding:.3rem .8rem; box-shadow:0 8px 24px rgba(0,0,0,.35); transform:rotate(-4deg); font-size:3rem; line-height:1.15; margin:.2rem .3rem 1rem}
+.sticker.alt{transform:rotate(5deg)}
+.sticker span{display:inline-block; animation:sway 2.4s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(-8deg) translateY(-4px)}}
+.row{margin-bottom:.2rem}
+.hearts{font-size:1.6rem; letter-spacing:.2em; margin:0 0 1rem}
+button.next{margin-top:1.4rem}
+@keyframes rise{from{opacity:0; transform:translateY(16px) scale(.98)}to{opacity:1; transform:none}}
+.quote{font-size:clamp(1.25rem,4.8vw,1.75rem); line-height:1.6; margin:0 0 1.6rem}
+.sign{color:var(--gold); font-size:1.25rem; font-style:italic}
+.petal{position:fixed; top:-60px; z-index:1; pointer-events:none; animation:fall linear forwards; will-change:transform}
+@keyframes fall{
+ 0%{transform:translate3d(0,0,0) rotate(0deg); opacity:1}
+ 100%{transform:translate3d(var(--dx),110vh,0) rotate(var(--rot)); opacity:.9}
+}
+@media (prefers-reduced-motion: reduce){
+ button{animation:none} .petal{animation-duration:6s!important}
+}
+</style>
+</head>
+<body>
+<main class="stage">
+<section id="intro">
+<h1>Pragya,</h1>
+<p class="sub">I made something just for you.</p>
+<button id="go" type="button">Click here</button>
+</section>
+<section id="msg" aria-live="polite">
+<div class="row" aria-hidden="true"><span class="sticker"><span>🧸</span>💐</span><span class="sticker alt">🌹<span>🧸</span></span></div>
+<p class="quote">“May God bless the dinosaur that died to make the fossil fuel that was treated to become gasoline in the car that took your mom to the hospital to give birth to you.”</p>
+<p class="sign">Flowers for you, Pragya.<br>Forever yours, Kashish</p>
+<button id="next" class="next" type="button">Click again</button>
+</section>
+<section id="thanks" aria-live="polite">
+<div class="row" aria-hidden="true"><span class="sticker">🧸<span>💖</span></span><span class="sticker alt">💐<span>🧸</span>🌷</span></div>
+<h1>Thank you for coming in my life</h1>
+<p class="hearts" aria-hidden="true">💖 💕 ❤️ 💕 💖</p>
+<p class="sign">I love you, Pragya.<br>Always yours, Kashish</p>
+</section>
+</main>
+<script>
+(function(){
+ var flowers=["🌹","🌸","🌷","🌺","💐","🌼","🥀","💖"];
+ function drop(){
+   var el=document.createElement("div");
+   el.className="petal";
+   el.textContent=flowers[Math.floor(Math.random()*flowers.length)];
+   var size=20+Math.random()*28;
+   el.style.left=(Math.random()*100)+"vw";
+   el.style.fontSize=size+"px";
+   el.style.setProperty("--dx",(Math.random()*160-80)+"px");
+   el.style.setProperty("--rot",(Math.random()*720-360)+"deg");
+   el.style.animationDuration=(4+Math.random()*4)+"s";
+   document.body.appendChild(el);
+   setTimeout(function(){el.remove()},9000);
+ }
+ document.getElementById("go").addEventListener("click",function(){
+   document.getElementById("intro").classList.add("gone");
+   document.getElementById("msg").classList.add("show");
+   var n=0;
+   for(var i=0;i<40;i++){setTimeout(drop,i*60)}
+   var t=setInterval(function(){drop();if(++n>400)clearInterval(t)},280);
+ });
+ document.getElementById("next").addEventListener("click",function(){
+   document.getElementById("msg").classList.remove("show");
+   document.getElementById("thanks").classList.add("show");
+   flowers=["💖","💕","❤️","🧸","🌹","💐","🌷","💗"];
+   for(var i=0;i<50;i++){setTimeout(drop,i*50)}
+ });
+})();
+</script>
+</body>
+</html>
