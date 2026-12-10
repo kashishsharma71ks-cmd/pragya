@@ -16,10 +16,10 @@ html,body{height:100%;margin:0}
 body{
  background:radial-gradient(circle at 50% 20%,var(--bg2),var(--bg) 70%);
  color:var(--ink); font-family:Georgia,"Times New Roman",serif;
- display:flex; align-items:center; justify-content:center; text-align:center;
- overflow:hidden; position:relative;
+ display:flex; justify-content:center; text-align:center;
+ overflow-x:hidden; overflow-y:auto; position:relative;
 }
-.stage{position:relative; z-index:2; padding:24px; max-width:560px; width:100%}
+.stage{position:relative; z-index:2; padding:24px; max-width:560px; width:100%; margin:auto}
 h1{font-size:clamp(2rem,8vw,3.2rem); font-weight:400; margin:0 0 .4em; color:var(--gold); letter-spacing:.01em}
 p.sub{margin:0 0 2rem; color:var(--muted); font-size:1.1rem; font-style:italic}
 button{
@@ -30,8 +30,8 @@ button{
 button:focus-visible{outline:3px solid #fff; outline-offset:4px}
 @keyframes pulse{70%{box-shadow:0 0 0 18px rgba(242,194,123,0)}100%{box-shadow:0 0 0 0 rgba(242,194,123,0)}}
 #intro.gone{display:none}
-#msg,#thanks{display:none}
-#msg.show,#thanks.show{display:block; animation:rise 1.6s ease both}
+#msg,#thanks,#poem{display:none}
+#msg.show,#thanks.show,#poem.show{display:block; animation:rise 1.6s ease both}
 .sticker{display:inline-block; background:#fff7f0; border:4px solid #fff; border-radius:28px; padding:.3rem .8rem; box-shadow:0 8px 24px rgba(0,0,0,.35); transform:rotate(-4deg); font-size:3rem; line-height:1.15; margin:.2rem .3rem 1rem}
 .sticker.alt{transform:rotate(5deg)}
 .sticker span{display:inline-block; animation:sway 2.4s ease-in-out infinite}
@@ -50,6 +50,8 @@ button.next{margin-top:1.4rem}
 @media (prefers-reduced-motion: reduce){
  button{animation:none} .petal{animation-duration:6s!important}
 }
+.poem p{font-size:clamp(1.05rem,4.2vw,1.3rem); line-height:1.7; margin:0 0 1.2rem}
+.poem .last{color:var(--gold); font-style:italic}
 </style>
 </head>
 <body>
@@ -70,6 +72,13 @@ button.next{margin-top:1.4rem}
 <h1>Thank you for coming in my life</h1>
 <p class="hearts" aria-hidden="true">💖 💕 ❤️ 💕 💖</p>
 <p class="sign">I love you, Pragya.<br>Always yours, Kashish</p>
+<button id="more" class="next" type="button">One more surprise</button>
+</section>
+<section id="poem" class="poem" aria-live="polite">
+<div class="row" aria-hidden="true"><span class="sticker"><span>🌅</span>✨</span><span class="sticker alt">🌹<span>🧸</span></span></div>
+<p>“What a beautiful face, and what flawless eyes! Even the fairies would shy away from your beauty. When you lift your eyes, it feels as though the sun is rising, filling the world with warmth and light; and when you lower them, it’s as if the sun is setting, painting the sky with the most magical colours. ❤️✨</p>
+<p class="last">You are not just beautiful, Pragya; you are poetry that even nature struggles to describe. ❤️”</p>
+<p class="sign">Forever yours, Kashish</p>
 </section>
 </main>
 <script>
@@ -99,6 +108,12 @@ button.next{margin-top:1.4rem}
    document.getElementById("msg").classList.remove("show");
    document.getElementById("thanks").classList.add("show");
    flowers=["💖","💕","❤️","🧸","🌹","💐","🌷","💗"];
+   for(var i=0;i<50;i++){setTimeout(drop,i*50)}
+ });
+ document.getElementById("more").addEventListener("click",function(){
+   document.getElementById("thanks").classList.remove("show");
+   document.getElementById("poem").classList.add("show");
+   flowers=["✨","☀️","🌅","🌹","💖","🌸","⭐","❤️"];
    for(var i=0;i<50;i++){setTimeout(drop,i*50)}
  });
 })();
